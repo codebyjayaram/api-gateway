@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: api-gateway
+
+output:
+  ansi:
+    enabled: always
+
+logging:
+  file:
+    path: ${LOG_PATH:${LOG_BASE_PATH:./logs}}
+  level:
+    root: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+    org.apache.kafka: INFO
+    com.jram: DEBUG
+
+security:
+  jwt:
+    secret: 4Dg8b9n6G1JQZJX2t2lP3d0fKc9v6d8xq0Lk5m3v2wA=
+
+app:
+  encryption:
+    enabled: ${WEALTHTRACKER_ENCRYPTION_ENABLED:false}
+    key: ${WEALTHTRACKER_ENCRYPTION_KEY:}
+  cors:
+    allowed-origins: "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173"
