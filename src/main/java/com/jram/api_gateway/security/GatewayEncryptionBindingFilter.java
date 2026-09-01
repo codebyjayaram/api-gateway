@@ -53,7 +53,8 @@ public final class GatewayEncryptionBindingFilter extends OncePerRequestFilter {
                 || path.equals("/swagger-ui.html")
                 || path.startsWith("/v3/api-docs/")
                 || path.equals("/error")
-                || path.endsWith("/documents/expense/pdf");
+                || path.endsWith("/documents/expense/pdf")
+                || (request.getContentType() != null && request.getContentType().toLowerCase().startsWith("multipart/form-data"));
     }
 
     @Override
